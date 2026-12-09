@@ -92,6 +92,10 @@ window#waybar {
   margin: 0;
 }
 
+#workspaces button.urgent {
+  color: #ff4fd8;
+}
+
 #workspaces button.focused {
   color: @enabled;
 }
@@ -102,12 +106,6 @@ window#waybar {
 
 #workspaces button.empty {
   opacity: 0.5;
-}
-
-#workspaces button.urgent {
-  color: #0d0e17;
-  background: #ff4fd8;
-  padding: 0 4px;
 }
 
 tooltip {
