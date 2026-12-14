@@ -10,6 +10,7 @@ brightnessctl
 btop
 btrfs-progs
 claude-code
+claude-desktop
 cliphist
 cryptsetup
 curl
