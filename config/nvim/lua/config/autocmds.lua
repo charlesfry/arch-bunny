@@ -13,6 +13,11 @@
 -- Expands the range to the whole statement (matching paren) before ruff runs.
 
 function _G.PyImportFormat()
+  -- typing past textwidth calls formatexpr on every key; ruff would strip the
+  -- space just typed as trailing whitespace, so leave auto-wrap to vim
+  if vim.fn.mode():match("^i") then
+    return 1
+  end
   local buf = 0
   local first = vim.v.lnum
   local last = first + vim.v.count - 1
@@ -42,11 +47,6 @@ function _G.PyImportFormat()
       vim.api.nvim_buf_get_lines(buf, 0, -1, false)
     )
     if vim.v.shell_error ~= 0 then
-      -- typing past textwidth calls formatexpr on every key; mid-edit code often
-      -- doesn't parse, so stay quiet and let vim's built-in wrap handle it
-      if vim.fn.mode():match("^i") then
-        return 1
-      end
       vim.notify("ruff failed:\n" .. table.concat(out, "\n"), vim.log.levels.WARN)
       return 0
     end
@@ -71,6 +71,21 @@ function _G.PyImportFormat()
   vim.api.nvim_buf_set_lines(buf, first - 1, last, false, out)
   return 0 -- done here; 0 stops gq from running its own formatting
 end
+
+-- nowrap only scrolls sideways when the cursor leaves the screen, so after an
+-- auto-wrap the view stays scrolled right; snap back once column 0 fits again
+vim.api.nvim_create_autocmd("CursorMovedI", {
+  callback = function()
+    local view = vim.fn.winsaveview()
+    if view.leftcol == 0 then
+      return
+    end
+    local width = vim.api.nvim_win_get_width(0) - vim.fn.getwininfo(vim.api.nvim_get_current_win())[1].textoff
+    if vim.fn.virtcol(".") + vim.wo.sidescrolloff < width then
+      vim.fn.winrestview({ leftcol = 0 })
+    end
+  end,
+})
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "python", "markdown" },
