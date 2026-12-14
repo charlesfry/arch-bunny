@@ -3,6 +3,9 @@ return {
   {
     "saghen/blink.cmp",
     opts = {
+      -- inline ghost text counts toward the cursor column, so its length
+      -- changing as you type drags the nowrap view left and right
+      completion = { ghost_text = { enabled = false } },
       keymap = {
         ["<CR>"] = {
           function(cmp)

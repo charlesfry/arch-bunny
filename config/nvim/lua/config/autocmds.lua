@@ -73,17 +73,16 @@ function _G.PyImportFormat()
 end
 
 -- nowrap only scrolls sideways when the cursor leaves the screen, so after an
--- auto-wrap the view stays scrolled right; snap back once column 0 fits again
-vim.api.nvim_create_autocmd("CursorMovedI", {
-  callback = function()
-    local view = vim.fn.winsaveview()
-    if view.leftcol == 0 then
-      return
-    end
-    local width = vim.api.nvim_win_get_width(0) - vim.fn.getwininfo(vim.api.nvim_get_current_win())[1].textoff
-    if vim.fn.virtcol(".") + vim.wo.sidescrolloff < width then
+-- auto-wrap the view stays scrolled right. Vim owns rightward scrolling; the one
+-- addition: landing on another line in insert mode (a wrap) resets to column 0,
+-- then vim scrolls right again only as far as the cursor needs.
+vim.api.nvim_create_autocmd({ "InsertEnter", "CursorMovedI" }, {
+  callback = function(ev)
+    local line = vim.fn.line(".")
+    if ev.event == "CursorMovedI" and line ~= vim.w.insert_line then
       vim.fn.winrestview({ leftcol = 0 })
     end
+    vim.w.insert_line = line
   end,
 })
 
