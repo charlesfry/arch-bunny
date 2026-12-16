@@ -1,0 +1,4 @@
+window-rule {
+    open-maximized true
+    open-floating false
+}

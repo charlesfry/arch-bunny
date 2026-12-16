@@ -30,7 +30,7 @@ binds {
     Mod+Shift+O { spawn "bunny-launch-wifi"; }
     Mod+D { spawn "kitty" "-e" "lazydocker"; }
     Mod+Shift+G { spawn "signal-desktop"; }
-    Mod+Shift+Ctrl+G { spawn "bunny-launch-or-focus" "messages.google.com" "gtk-launch" "google-messages"; }
+    Mod+Ctrl+G { spawn "bunny-launch-or-focus" "messages.google.com" "gtk-launch" "google-messages"; }
     Mod+Shift+D       { spawn "bunny-launch-or-focus" "discord"; }
     Mod+Shift+Slash { spawn "gtk-launch" "bitwarden"; }
     Mod+Shift+F { spawn "nautilus" "--new-window"; }
@@ -279,8 +279,8 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+Alt+F      { toggle-window-floating; }
+    Mod+Alt+Ctrl+F { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,

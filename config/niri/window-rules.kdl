@@ -3,7 +3,8 @@ window-rule {
   match app-id="mpv"
   match app-id="imv"
 
-  open-floating true
+  open-maximized true
+  open-floating false
   open-focused true
 
   default-window-height { proportion 0.4; }

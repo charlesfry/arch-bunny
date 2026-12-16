@@ -299,8 +299,8 @@ itself; this table mirrors [`config/niri/bindings.kdl`](config/niri/bindings.kdl
 | `Mod+Ctrl+R` | Reset window height |
 | `Mod+Minus` / `Mod+Equal` | Column width −10% / +10% |
 | `Mod+Shift+Minus` / `Mod+Shift+Equal` | Window height −10% / +10% |
-| `Mod+V` | Toggle window floating |
-| `Mod+Shift+V` | Switch focus between floating and tiling |
+| `Mod+Alt+F` | Toggle window floating |
+| `Mod+Alt+Ctrl+F` | Switch focus between floating and tiling |
 | `Mod+Shift+W` | Toggle tabbed column display |
 
 ### Screenshots

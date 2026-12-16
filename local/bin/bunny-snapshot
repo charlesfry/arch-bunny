@@ -6,7 +6,7 @@ usage() {
 Usage:
   bunny-snapshot create [description]      Snapshot every configured snapper config
   bunny-snapshot restore                   Restore the booted snapshot (limine-snapper-restore)
-  bunny-snapshot delete <config> <number>  Delete one snapshot
+  bunny-snapshot delete <config> <N|N-M>   Delete one snapshot or a range
 
 Run bunny-snapshot-list for config names and snapshot numbers.
 EOF
@@ -40,8 +40,8 @@ delete)
   config=${2:-}
   number=${3:-}
 
-  if [[ -z $config || ! $number =~ ^[1-9][0-9]*$ ]]; then
-    echo "A config name and snapshot number from 'bunny-snapshot-list' are required." >&2
+  if [[ -z $config || ! $number =~ ^[1-9][0-9]*(-[1-9][0-9]*)?$ ]]; then
+    echo "A config name and snapshot number or range (N-M) from 'bunny-snapshot-list' are required." >&2
     usage
   fi
   if ! snapper_configs | grep -qx "$config"; then
